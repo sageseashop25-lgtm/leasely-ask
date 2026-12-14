@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Two leads. One ask.</title>
+<style>
+  :root{
+    --ink:#141414;
+    --muted:#666;
+    --line:#dfdfdc;
+    --accent:#0f8f83;
+    --paper:#ffffff;
+    --tint:#f6f6f3;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font:17px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:780px;margin:0 auto;padding:0 24px 90px;}
+
+  .tabs{
+    display:flex;
+    flex-wrap:nowrap;
+    gap:22px;
+    overflow-x:auto;
+    border-bottom:1px solid var(--line);
+    padding-top:22px;
+    margin-bottom:46px;
+    scrollbar-width:thin;
+  }
+  .tab{
+    appearance:none;
+    background:none;
+    border:0;
+    border-bottom:2px solid transparent;
+    padding:0 0 12px;
+    margin-bottom:-1px;
+    font:inherit;
+    font-size:14px;
+    color:var(--muted);
+    white-space:nowrap;
+    cursor:pointer;
+  }
+  .tab:hover{color:var(--ink);}
+  .tab.on{color:var(--accent);border-bottom-color:var(--accent);font-weight:600;}
+  .tab:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;}
+
+  .panel{display:none;}
+  .panel.on{display:block;}
+
+  h1{font-size:38px;line-height:1.18;letter-spacing:-.8px;margin:0 0 22px;font-weight:650;}
+  h2{font-size:24px;line-height:1.3;margin:0 0 20px;font-weight:650;}
+  h3{font-size:18px;line-height:1.3;margin:24px 0 10px;font-weight:650;}
+  p{margin:0 0 15px;}
+  .muted{color:var(--muted);}
+  .big{font-size:19px;line-height:1.5;margin:0 0 8px;}
+  .kicker{font-size:13px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin:0 0 14px;}
+
+  a{color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(15,143,131,.35);}
+  a:hover{border-bottom-color:var(--accent);}
+
+  .cta{
+    appearance:none;
+    background:var(--accent);
+    color:#fff;
+    border:0;
+    border-radius:4px;
+    padding:12px 20px;
+    font:inherit;
+    font-size:16px;
+    cursor:pointer;
+    margin-top:12px;
+  }
+  .cta:hover{background:#0c7a70;}
+
+  .block{
+    border:1px solid var(--line);
+    border-radius:5px;
+    padding:16px 18px;
+    margin-bottom:12px;
+    cursor:pointer;
+    background:var(--paper);
+    width:100%;
+    text-align:left;
+    font:inherit;
+    color:var(--ink);
+  }
+  .block:hover{border-color:var(--accent);}
+  .block[aria-expanded="true"]{border-color:var(--accent);}
+  .block .hint{color:var(--muted);font-size:13px;display:block;margin-top:4px;}
+  .detail{
+    display:none;
+    border-top:1px solid var(--line);
+    margin-top:14px;
+    padding-top:13px;
+    color:#333;
+    font-size:16px;
+  }
+  .detail p:last-child{margin-bottom:0;}
+
+  .facts{padding-left:22px;margin:0 0 22px;}
+  .facts li{margin-bottom:9px;}
+
+  .lensbar{display:flex;gap:10px;margin-bottom:20px;}
+  .lens{
+    appearance:none;
+    background:none;
+    border:1px solid var(--line);
+    border-radius:4px;
+    padding:9px 16px;
+    font:inherit;
+    font-size:15px;
+    color:var(--muted);
+    cursor:pointer;
+  }
+  .lens.on{border-color:var(--accent);color:var(--accent);font-weight:600;}
+  .lensview{display:none;border-left:3px solid var(--accent);background:var(--tint);padding:16px 20px;}
+  .lensview.on{display:block;}
+  .lensview p:last-child{margin-bottom:0;}
+
+  table{width:100%;border-collapse:collapse;margin:0 0 10px;font-size:16px;}
+  th,td{text-align:left;padding:11px 8px;border-bottom:1px solid var(--line);vertical-align:top;}
+  th{color:var(--muted);font-weight:600;font-size:14px;text-transform:uppercase;letter-spacing:.5px;}
+
+  .filelink{
+    display:block;
+    border:1px solid var(--accent);
+    border-radius:4px;
+    padding:14px 18px;
+    margin-top:14px;
+    color:var(--accent);
+    font-size:17px;
+    font-weight:600;
+  }
+  .filelink:hover{background:var(--accent);color:#fff;border-bottom-color:var(--accent);}
+
+  .askbox{border-left:3px solid var(--accent);background:var(--tint);padding:16px 20px;font-size:20px;line-height:1.5;margin:0 0 22px;}
+  .contact{font-size:16px;}
+
+  footer{border-top:1px solid var(--line);margin-top:60px;padding-top:18px;color:var(--muted);font-size:14px;}
+
+  @media (max-width:600px){
+    h1{font-size:31px;}
+    .wrap{padding:0 18px 70px;}
+    .tabs{gap:16px;}
+    .askbox{font-size:18px;}
+  }
+  @media print{
+    body{font-size:12pt;}
+    .wrap{max-width:none;padding:0;}
+    .tabs,.cta{display:none !important;}
+    .panel{display:block !important;page-break-after:always;padding:0 0 24px;}
+    .panel:last-of-type{page-break-after:auto;}
+    .detail,.lensview{display:block !important;}
+    a{color:var(--ink);border:0;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <nav class="tabs" role="tablist" aria-label="Sections">
+    <button class="tab on" role="tab" aria-selected="true" data-n="1">01 Intro</button>
+    <button class="tab" role="tab" aria-selected="false" data-n="2">02 Me</button>
+    <button class="tab" role="tab" aria-selected="false" data-n="3">03 Leasely</button>
+    <button class="tab" role="tab" aria-selected="false" data-n="4">04 The ask</button>
+  </nav>
+
+  <main>
+
+    <!-- 1 -->
+    <section class="panel on" id="p1" role="tabpanel">
+      <p class="kicker">Tyra Azman to Nusabyte</p>
+      <h1>Two leads.<br />One ask.</h1>
+      <p class="big">I build from the ground up. I need the machine.</p>
+      <button class="cta" id="readAsk" type="button">Read the ask</button>
+    </section>
+
+    <!-- 2 -->
+    <section class="panel" id="p2" role="tabpanel">
+      <h2>Lead 01 — me</h2>
+      <p>Facts, not adjectives.</p>
+      <ul class="facts">
+        <li>Built things from zero.</li>
+        <li>Ran real operations: company registration, invoicing at volume, people across 11 countries.</li>
+        <li>Not technical. I've used AI to serve my clients anyway.</li>
+      </ul>
+      <p><a href="https://drive.google.com/file/d/1CV8I7QSbeqrpbyeIwSpYT9B6qbt0-qoa/view?usp=sharing" target="_blank" rel="noopener">CV</a> &nbsp;·&nbsp; <a href="https://drive.google.com/file/d/1CbmRghKrElFdEeDZSzgIj1KhrrpzKQ4h/view?usp=sharing" target="_blank" rel="noopener">Resume</a></p>
+    </section>
+
+    <!-- 3 -->
+    <section class="panel" id="p3" role="tabpanel">
+      <h2>What I want to build</h2>
+      <p>A tenant uploads their tenancy agreement.</p>
+      <p>They get a plain report: what could cost them their deposit, what they are responsible for, and what to do when they move out.</p>
+      <p>During the tenancy, they log changes. A renovation, a repair, something the landlord approved. At move-out, those notes become a checklist. What to remove, what to fix, what proof to keep.</p>
+      <p>That's it. One agreement, one report, one checklist.</p>
+      <p class="muted" style="margin-top:20px;">The full Leasely pitch deck, 16 slides — click to open:</p>
+      <a class="filelink" href="https://www.workbuddy.ai/space/d/bnmXblLz9dgtDNnYOIcmMV" target="_blank" rel="noopener">Open the Leasely PDF deck &rarr;</a>
+    </section>
+
+    <!-- 4 -->
+    <section class="panel" id="p4" role="tabpanel">
+      <h2>The ask</h2>
+      <p>One small first step, written plainly:</p>
+      <p class="askbox">"Be the second lead. Let's prove it on one real agreement, then decide."</p>
+
+      <h3>The split</h3>
+      <p>60% me. 30% Nusabyte. 10% held for the early team.</p>
+      <p>Four years of vesting. One-year cliff. Standard.</p>
+      <p>On top of that, extra equity when real things happen — shipping the MVP, hitting revenue targets, closing key partnerships. Not for showing up. For outcomes.</p>
+
+      <p class="contact">011-35993346 &nbsp;·&nbsp; liyanaathirahaz1@gmail.com</p>
+      <p class="contact"><a href="https://drive.google.com/file/d/1CV8I7QSbeqrpbyeIwSpYT9B6qbt0-qoa/view?usp=sharing" target="_blank" rel="noopener">CV</a> &nbsp;·&nbsp; <a href="https://drive.google.com/file/d/1CbmRghKrElFdEeDZSzgIj1KhrrpzKQ4h/view?usp=sharing" target="_blank" rel="noopener">Resume</a></p>
+    </section>
+
+  </main>
+
+  <footer>Tyra Azman &nbsp;·&nbsp; 011-35993346 &nbsp;·&nbsp; liyanaathirahaz1@gmail.com</footer>
+</div>
+
+<script>
+  (function(){
+    var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+    var panels = Array.prototype.slice.call(document.querySelectorAll('.panel'));
+
+    function show(n){
+      tabs.forEach(function(t,i){
+        var on = (i === n-1);
+        t.classList.toggle('on', on);
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+      panels.forEach(function(p,i){ p.classList.toggle('on', i === n-1); });
+      window.scrollTo({top:0, behavior:'smooth'});
+    }
+
+    tabs.forEach(function(t,i){
+      t.addEventListener('click', function(){ show(i+1); });
+      t.addEventListener('keydown', function(e){
+        var next = null;
+        if(e.key === 'ArrowRight') next = (i+1) % tabs.length;
+        if(e.key === 'ArrowLeft')  next = (i-1+tabs.length) % tabs.length;
+        if(next !== null){ e.preventDefault(); tabs[next].focus(); show(next+1); }
+      });
+    });
+
+    document.getElementById('readAsk').addEventListener('click', function(){ show(4); });
+
+    document.querySelectorAll('.block').forEach(function(b){
+      b.addEventListener('click', function(){
+        var d = b.querySelector('.detail');
+        var open = d.style.display === 'block';
+        d.style.display = open ? 'none' : 'block';
+        b.setAttribute('aria-expanded', open ? 'false' : 'true');
+      });
+    });
+
+    var lenses = Array.prototype.slice.call(document.querySelectorAll('.lens'));
+    lenses.forEach(function(b){
+      b.addEventListener('click', function(){
+        lenses.forEach(function(x){ x.classList.remove('on'); x.setAttribute('aria-pressed','false'); });
+        b.classList.add('on');
+        b.setAttribute('aria-pressed','true');
+        var machine = b.getAttribute('data-lens') === 'machine';
+        document.getElementById('viewReality').classList.toggle('on', !machine);
+        document.getElementById('viewMachine').classList.toggle('on', machine);
+      });
+    });
+  })();
+</script>
+</body>
+</html>
